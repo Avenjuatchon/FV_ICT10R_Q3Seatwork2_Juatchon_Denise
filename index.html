@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Intrams Team Checker</title>
+
+     <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url:(https://media.istockphoto.com/id/2010110064/vector/rainbow-holographic-gradient-lgbt-lgbtq-flag.jpg?s=612x612&w=0&k=20&c=C0qezTNhiLl1jvX3DSA9F5Sc8N1cL4wzbhpPCmLLoGE=);
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const clubs = {
+    "Ruby"
+    "Emerald"
+    "Sapphire"
+    "Topaz"
+    "Jade"
+
+const dropdown = document.getElementById('clubDropdown');
+for (const club in clubs) {
+    const option = document.createElement('option');
+    option.value = club;
+    option.text = club;
+    dropdown.appendChild(option);
+}
+
+function showClubDetails() {
+    const selected = dropdown.value;
+    const detailsDiv = document.getElementById('clubDetails');
+    if(selected && clubs[selected]){
+        detailsDiv.style.display = 'block';
+        document.getElementById('clubName').innerText = selected;
+        document.getElementById('clubDescription').innerText = clubs[selected]["Description"];
+        document.getElementById('clubMeeting').innerText = clubs[selected]["Meeting Time"];
+        document.getElementById('clubLocation').innerText = clubs[selected]["Location"];
+        document.getElementById('clubModerator').innerText = clubs[selected]["Club Moderator"];
+        document.getElementById('clubMembers').innerText = clubs[selected]["Number of Members"];
+        document.getElementById('clubCategory').innerText = clubs[selected]["Category"];
+    } else {
+        detailsDiv.style.display = 'none';
+    }
+}
+</script>
+    <div class="container">
+        <button id="computeBtn">Sign Up</button>
+        <div id="result" class="result"></div>
+    </div>
+
+
+</body>
+</html>
